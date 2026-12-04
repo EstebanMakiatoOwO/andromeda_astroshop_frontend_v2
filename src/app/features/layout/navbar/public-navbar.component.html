@@ -5,7 +5,7 @@
     <div class="max-w-7xl mx-auto px-4 lg:px-6 h-18 flex items-center gap-3 lg:gap-4">
 
       <!-- Logo -->
-      <a [routerLink]="inStore() ? '/' : '/conocenos'" class="shrink-0">
+      <a [routerLink]="inStore() ? '/tienda' : '/conocenos'" class="shrink-0">
         <img [src]="theme.isDark()
                       ? '/Astroshop/IMAGOTIPO-AndromedaSHOP-BLANCO.webp'
                       : '/Astroshop/IMAGOTIPO-AndromedaSHOP-COLOR.webp'"
@@ -14,34 +14,8 @@
              style="height:120px; width:auto; object-fit:contain" />
       </a>
 
-      <!-- Nav links — solo desktop -->
-      @if (inStore()) {
-        <nav class="hidden lg:flex items-center gap-0.5 ml-2"
-             (mouseenter)="openMega()"
-             (mouseleave)="scheduleMegaClose()">
-          <a routerLink="/conocenos"
-             class="px-3 py-1.5 mr-1 rounded text-xs text-ink-3 hover:text-ink-1 hover:bg-surface-3 transition-colors border-r border-line">
-            ← Andrómeda
-          </a>
-          <a routerLink="/catalogo"
-             routerLinkActive #rla="routerLinkActive"
-             class="px-3 py-1.5 rounded text-xs transition-colors"
-             [class.text-accent]="rla.isActive"
-             [class.bg-accent-soft]="rla.isActive"
-             [class.font-medium]="rla.isActive"
-             [class.text-ink-2]="!rla.isActive"
-             [class.hover:text-ink-1]="!rla.isActive"
-             [class.hover:bg-surface-3]="!rla.isActive">
-            Catálogo
-          </a>
-          @for (cat of navCategories(); track cat.id) {
-            <a href="#"
-               class="px-3 py-1.5 rounded text-xs text-ink-2 hover:text-ink-1 hover:bg-surface-3 transition-colors">
-              {{ cat.name }}
-            </a>
-          }
-        </nav>
-      } @else {
+      <!-- Nav links de Andrómeda — solo desktop (la tienda usa la segunda fila) -->
+      @if (!inStore()) {
         <nav class="hidden lg:flex items-center gap-0.5 ml-2">
           @for (link of landingLinks; track link.path) {
             <a [routerLink]="link.path"
@@ -59,11 +33,13 @@
         </nav>
       }
 
-      <div class="flex-1"></div>
+      @if (!inStore()) {
+        <div class="flex-1"></div>
+      }
 
       <!-- En las páginas de Andrómeda: botón para ir a la tienda (si está activa) -->
       @if (!inStore() && storeConfig.ecommerceEnabled()) {
-        <a routerLink="/"
+        <a routerLink="/tienda"
            class="hidden lg:inline-flex items-center gap-1.5 h-7.5 px-3 rounded text-xs font-medium
                   bg-accent text-white hover:bg-accent-hover transition-colors">
           Tienda →
@@ -75,28 +51,35 @@
 
       <!-- Search — solo desktop, solo en la tienda -->
       @if (inStore()) {
-        <div class="hidden lg:block relative" (click)="$event.stopPropagation()">
+        <div class="hidden lg:block relative flex-1 max-w-xl ml-4" (click)="$event.stopPropagation()">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3 pointer-events-none"
+               viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
           <input
-            type="text"
-            placeholder="Buscar productos…"
+            type="search"
+            placeholder="Buscar telescopios, filtros, oculares…"
+            aria-label="Buscar productos"
             [value]="searchQuery()"
             (input)="onSearchInput($any($event.target).value)"
             (keydown.escape)="clearSearch()"
-            class="h-7.5 w-48 pl-3 pr-7 rounded border border-line bg-surface-3
-                   text-xs text-ink-1 placeholder-ink-3
+            (keydown.enter)="seeAllResults()"
+            class="h-10 w-full pl-9 pr-8 rounded-full border border-line bg-surface-3
+                   text-sm text-ink-1 placeholder-ink-3
                    focus:outline-none focus:border-accent transition-colors"
           />
           @if (isSearching()) {
-            <span class="absolute right-2 top-1/2 -translate-y-1/2 w-3 h-3
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 w-3 h-3
                          border-2 border-accent border-t-transparent rounded-full animate-spin"></span>
           } @else if (searchQuery()) {
-            <button (click)="clearSearch()"
-                    class="absolute right-2 top-1/2 -translate-y-1/2 text-ink-3
+            <button (click)="clearSearch()" aria-label="Limpiar búsqueda"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-ink-3
                            hover:text-ink-1 transition-colors text-xs leading-none">✕</button>
           }
 
           @if (showDropdown()) {
-            <div class="absolute top-full left-0 mt-1 w-80 rounded-xl border border-line
+            <div class="absolute top-full left-0 right-0 mt-1.5 rounded-xl border border-line
                         bg-surface-2 shadow-xl z-50 overflow-hidden">
               @if (searchResults().length === 0) {
                 <p class="px-4 py-6 text-xs text-ink-3 text-center">
@@ -105,7 +88,8 @@
               } @else {
                 <ul>
                   @for (product of searchResults(); track product.id) {
-                    <li class="flex items-center gap-3 px-3 py-2.5 hover:bg-surface-3
+                    <li (click)="goToProduct(product)"
+                        class="flex items-center gap-3 px-3 py-2.5 hover:bg-surface-3
                                 transition-colors cursor-pointer border-b border-line last:border-0">
                       <div class="w-10 h-10 rounded-lg bg-surface-4 shrink-0 overflow-hidden">
                         @if (product.images.length > 0) {
@@ -128,7 +112,7 @@
                   }
                 </ul>
                 <div class="px-3 py-2 border-t border-line bg-surface-3">
-                  <button class="text-xs text-accent hover:underline">
+                  <button type="button" (click)="seeAllResults()" class="text-xs text-accent hover:underline">
                     Ver todos los resultados para "{{ searchQuery() }}" →
                   </button>
                 </div>
@@ -136,27 +120,24 @@
             </div>
           }
         </div>
-      }
-
-      <!-- Loyalty — solo desktop, solo cuando está logueado -->
-      @if (auth.isAuthenticated()) {
-        <span class="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-line
-                     bg-surface-3 text-xs text-ink-2 select-none">
-          <span class="w-2 h-2 rounded-full shrink-0"
-                style="background-color: var(--color-accent);"></span>
-          {{ formatPts(loyaltyAccount()?.pointsBalance ?? 0) }} pts
-        </span>
+        <!-- Empuja carrito y menú a la derecha (en móvil el buscador está oculto) -->
+        <div class="flex-1"></div>
       }
 
       <!-- Auth — solo desktop -->
       @if (auth.isAuthenticated()) {
         <div class="relative hidden lg:block" (click)="$event.stopPropagation()">
           <button (click)="userMenuOpen.update(v => !v)"
-                  class="flex items-center gap-1.5 h-7.5 px-2.5 rounded-full border text-xs text-ink-2
-                         bg-surface-3 transition-colors max-w-36"
+                  class="flex items-center gap-2 h-9 pl-3 pr-2.5 rounded-full border text-xs text-ink-2
+                         bg-surface-3 transition-colors whitespace-nowrap"
                   [class.border-accent]="userMenuOpen()"
                   [class.border-line]="!userMenuOpen()">
-            <span class="truncate max-w-24">{{ auth.currentUser()?.name }}</span>
+            <span class="flex items-center gap-1 font-mono text-accent">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+              {{ formatPts(loyaltyAccount()?.pointsBalance ?? 0) }} pts
+            </span>
+            <span class="w-px h-3.5 bg-line"></span>
+            <span class="truncate max-w-28">{{ firstName() }}</span>
             <svg class="w-3 h-3 shrink-0 transition-transform"
                  [class.rotate-180]="userMenuOpen()"
                  viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -172,18 +153,7 @@
                 <p class="text-xs font-semibold text-ink-1 truncate">{{ auth.currentUser()?.name }}</p>
                 <p class="text-[10px] text-ink-3 truncate">{{ auth.currentUser()?.email }}</p>
               </div>
-              <a href="#" class="block px-3 py-2 text-xs text-ink-2
-                                 hover:text-ink-1 hover:bg-surface-3 transition-colors">
-                Mi cuenta
-              </a>
-              <a href="#" class="block px-3 py-2 text-xs text-ink-2
-                                 hover:text-ink-1 hover:bg-surface-3 transition-colors">
-                Mis órdenes
-              </a>
-              <a href="#" class="block px-3 py-2 text-xs text-ink-2
-                                 hover:text-ink-1 hover:bg-surface-3 transition-colors">
-                Mis puntos
-              </a>
+              <!-- Mi cuenta / Mis órdenes / Mis puntos: se agregan cuando existan esas páginas -->
               <div class="border-t border-line mt-1 pt-1">
                 <button (click)="auth.logout()"
                         class="w-full text-left px-3 py-2 text-xs text-error
@@ -196,8 +166,8 @@
         </div>
       } @else if (inStore()) {
         <a routerLink="/login"
-           class="hidden lg:inline-flex items-center h-7.5 px-3 rounded border border-line text-xs text-ink-2
-                  hover:text-ink-1 hover:border-accent transition-colors">
+           class="hidden lg:inline-flex items-center h-9 px-4 rounded-full border border-line text-xs text-ink-2
+                  hover:text-ink-1 hover:border-accent transition-colors whitespace-nowrap">
           Ingresar
         </a>
       }
@@ -205,7 +175,7 @@
       <!-- Toggle de tema — solo desktop -->
       <button (click)="theme.toggle()"
               [attr.aria-label]="theme.isDark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
-              class="hidden lg:flex items-center justify-center w-7.5 h-7.5 rounded border border-line
+              class="hidden lg:flex items-center justify-center w-9 h-9 rounded-full border border-line shrink-0
                      text-ink-2 hover:text-ink-1 hover:border-accent transition-colors">
         @if (theme.isDark()) {
           <!-- Sol -->
@@ -229,13 +199,13 @@
       <!-- Toggle de divisa — solo cuando ecommerce está activo -->
       @if (inStore()) {
         <button (click)="currency.toggle()"
-                class="hidden lg:flex items-center h-7.5 rounded border border-line overflow-hidden
+                class="hidden lg:flex items-center h-9 rounded-full border border-line overflow-hidden shrink-0
                        text-[11px] font-mono transition-colors hover:border-accent">
-          <span class="px-2 py-1 transition-colors"
+          <span class="h-full flex items-center px-2.5 transition-colors"
                 [class.bg-accent]="currency.isMxn()"
                 [class.text-white]="currency.isMxn()"
                 [class.text-ink-3]="!currency.isMxn()">MXN</span>
-          <span class="px-2 py-1 transition-colors"
+          <span class="h-full flex items-center px-2.5 transition-colors"
                 [class.bg-accent]="!currency.isMxn()"
                 [class.text-white]="!currency.isMxn()"
                 [class.text-ink-3]="currency.isMxn()">USD</span>
@@ -244,8 +214,8 @@
 
       <!-- Cart — solo cuando ecommerce está activo -->
       @if (inStore()) {
-        <a routerLink="/carrito"
-           class="h-7.5 px-3 rounded border border-line text-xs text-ink-2
+        <a routerLink="/carrito" aria-label="Carrito"
+           class="h-9 px-3.5 rounded-full border border-line text-sm text-ink-2 shrink-0
                   hover:text-ink-1 hover:border-accent transition-colors flex items-center gap-1.5">
           🛒
           @if (cartService.count() > 0) {
@@ -260,19 +230,53 @@
         [attr.aria-label]="mobileMenuOpen() ? 'Cerrar menú' : 'Abrir menú'"
         aria-controls="mobile-menu"
         [attr.aria-expanded]="mobileMenuOpen()"
-        class="lg:hidden w-8 h-8 flex flex-col items-center justify-center gap-1.5
-               rounded text-ink-2 hover:text-ink-1 hover:bg-surface-3 transition-colors">
-        <span class="block w-5 h-px bg-current transition-all"
-              [class.rotate-45]="mobileMenuOpen()"
-              [class.translate-y-2]="mobileMenuOpen()"></span>
-        <span class="block w-5 h-px bg-current transition-all"
+        class="lg:hidden w-9 h-9 shrink-0 flex flex-col items-center justify-center gap-[6px]
+               rounded-full text-ink-2 hover:text-ink-1 hover:bg-surface-3 transition-colors">
+        <!-- Líneas de 1px separadas 6px (en px: no depende del tamaño de fuente): cada una se mueve 7px para cruzarse -->
+        <span class="block w-5 h-px bg-current transition-transform origin-center"
+              [class.translate-y-[7px]]="mobileMenuOpen()"
+              [class.rotate-45]="mobileMenuOpen()"></span>
+        <span class="block w-5 h-px bg-current transition-opacity"
               [class.opacity-0]="mobileMenuOpen()"></span>
-        <span class="block w-5 h-px bg-current transition-all"
-              [class.-rotate-45]="mobileMenuOpen()"
-              [class.-translate-y-2]="mobileMenuOpen()"></span>
+        <span class="block w-5 h-px bg-current transition-transform origin-center"
+              [class.-translate-y-[7px]]="mobileMenuOpen()"
+              [class.-rotate-45]="mobileMenuOpen()"></span>
       </button>
 
     </div>
+
+    <!-- Fila 2 (tienda, desktop): categorías -->
+    @if (inStore()) {
+      <div class="hidden lg:block border-t border-line/60">
+          <nav class="max-w-7xl mx-auto px-6 h-11 flex items-center gap-1"
+               aria-label="Categorías de la tienda"
+               (mouseenter)="openMega()"
+               (mouseleave)="scheduleMegaClose()">
+            <a routerLink="/catalogo"
+               routerLinkActive #rla="routerLinkActive"
+               class="px-3.5 py-1.5 rounded-full text-sm transition-colors whitespace-nowrap"
+               [class.text-accent]="rla.isActive"
+               [class.bg-accent-soft]="rla.isActive"
+               [class.font-medium]="rla.isActive"
+               [class.text-ink-2]="!rla.isActive"
+               [class.hover:text-ink-1]="!rla.isActive"
+               [class.hover:bg-surface-3]="!rla.isActive">
+              Catálogo
+            </a>
+            @for (cat of navCategories(); track cat.id) {
+              <a routerLink="/catalogo" [queryParams]="{ cat: cat.id }"
+                 class="px-3.5 py-1.5 rounded-full text-sm text-ink-2 hover:text-ink-1 hover:bg-surface-3 transition-colors whitespace-nowrap">
+                {{ cat.name }}
+              </a>
+            }
+            <div class="flex-1"></div>
+            <a routerLink="/conocenos"
+               class="px-3 py-1.5 rounded-full text-xs text-ink-3 hover:text-ink-1 hover:bg-surface-3 transition-colors whitespace-nowrap">
+              ← Andrómeda
+            </a>
+          </nav>
+      </div>
+    }
   </div>
 
   <!-- ── Menú móvil y tablet ───────────────────────────────────────── -->
@@ -340,7 +344,7 @@
               Catálogo
             </a>
             @for (cat of navCategories(); track cat.id) {
-              <a href="#"
+              <a routerLink="/catalogo" [queryParams]="{ cat: cat.id }"
                  class="px-3 py-2.5 rounded-lg text-sm text-ink-2 hover:text-ink-1 hover:bg-surface-3 transition-colors">
                 {{ cat.name }}
               </a>
@@ -356,7 +360,7 @@
               </a>
             }
             @if (storeConfig.ecommerceEnabled()) {
-              <a routerLink="/"
+              <a routerLink="/tienda"
                  class="px-3 py-2.5 rounded-lg text-sm font-medium text-white bg-accent hover:bg-accent-hover transition-colors sm:col-span-2 text-center">
                 Ir a la tienda →
               </a>
@@ -448,7 +452,8 @@
             <div class="flex flex-col gap-1.5 min-w-32">
               <h4 class="text-xs font-semibold text-ink-1 mb-1">{{ cat.name }}</h4>
               @for (child of cat.children; track child.id) {
-                <a href="#" class="text-xs text-ink-3 hover:text-accent transition-colors py-0.5">
+                <a routerLink="/catalogo" [queryParams]="{ cat: child.id }"
+                   class="text-xs text-ink-3 hover:text-accent transition-colors py-0.5">
                   {{ child.name }}
                 </a>
               }
@@ -460,7 +465,8 @@
           <div class="flex flex-col gap-1.5 min-w-32">
             <h4 class="text-xs font-semibold text-ink-1 mb-1">Por nivel</h4>
             @for (nivel of nivelChildren(); track nivel.id) {
-              <a href="#" class="text-xs text-ink-3 hover:text-accent transition-colors py-0.5">
+              <a routerLink="/catalogo" [queryParams]="{ cat: nivel.id }"
+                 class="text-xs text-ink-3 hover:text-accent transition-colors py-0.5">
                 {{ nivel.name }}
               </a>
             }
@@ -469,9 +475,9 @@
 
         <div class="flex flex-col gap-1.5 min-w-36 border-l border-line pl-8 ml-auto">
           <h4 class="text-xs font-semibold text-ink-1 mb-1">Recursos</h4>
-          <a href="#" class="text-xs text-ink-3 hover:text-accent transition-colors py-0.5">Guía: tu primer telescopio</a>
-          <a href="#" class="text-xs text-ink-3 hover:text-accent transition-colors py-0.5">Eventos del mes</a>
-          <a href="#" class="text-xs text-ink-3 hover:text-accent transition-colors py-0.5">Mapas estelares</a>
+          <a routerLink="/guias" class="text-xs text-ink-3 hover:text-accent transition-colors py-0.5">Guías de astronomía</a>
+          <a routerLink="/astroturismo" class="text-xs text-ink-3 hover:text-accent transition-colors py-0.5">Astroturismo</a>
+          <a routerLink="/contacto" class="text-xs text-ink-3 hover:text-accent transition-colors py-0.5">Asesoría y cotizaciones</a>
         </div>
 
       </div>

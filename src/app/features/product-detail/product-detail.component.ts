@@ -64,6 +64,36 @@ export class ProductDetailComponent implements OnInit {
     return Math.max(0, limit - this.inCart());
   });
 
+  /** Out of stock: hide the buy controls and offer to order it through the shop's contact channels. */
+  protected readonly soldOut = computed(() => {
+    const p = this.product();
+    return !!p && (!p.isInStock || p.stock <= 0);
+  });
+
+  protected readonly contact = {
+    phone:      '+525512672026',
+    phoneLabel: '+52 55 1267 2026',
+    whatsapp:   '525512672026',
+    email:      'astroshop@andromedaastroshop.com',
+  };
+
+  private readonly soldOutMessage = computed(() => {
+    const p = this.product();
+    if (!p) return '';
+    const sku = p.sku ? ` (SKU ${p.sku})` : '';
+    return `Hola, me interesa el ${p.name}${sku}, que aparece agotado. ¿Me pueden decir cuándo llega o cotizármelo bajo pedido?`;
+  });
+
+  protected readonly soldOutWhatsappUrl = computed(() =>
+    `https://wa.me/${this.contact.whatsapp}?text=${encodeURIComponent(this.soldOutMessage())}`
+  );
+
+  protected readonly soldOutMailUrl = computed(() => {
+    const p = this.product();
+    const subject = `Producto agotado: ${p?.name ?? ''}`;
+    return `mailto:${this.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(this.soldOutMessage())}`;
+  });
+
   /** Price × selected quantity, in the currency the visitor chose (shown when qty > 1). */
   protected readonly qtySubtotal = computed(() => {
     const p = this.product();

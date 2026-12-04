@@ -4,7 +4,7 @@
     <div class="flex flex-col items-center justify-center min-h-[40vh] gap-4">
       <span class="text-4xl">🛒</span>
       <h2 class="text-lg font-semibold text-ink-1">Tu carrito está vacío</h2>
-      <a routerLink="/" class="text-xs text-accent hover:underline">← Volver al catálogo</a>
+      <a routerLink="/catalogo" class="text-xs text-accent hover:underline">← Volver al catálogo</a>
     </div>
   } @else {
     <div class="grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-8 items-start">
@@ -14,9 +14,9 @@
         <div class="flex items-center justify-between">
           <h2 class="text-base font-semibold text-ink-1">
             Tu carrito
-            <span class="font-normal text-ink-3 ml-1">· {{ cart.count() }} productos</span>
+            <span class="font-normal text-ink-3 ml-1">· {{ cart.count() }} {{ cart.count() === 1 ? 'producto' : 'productos' }}</span>
           </h2>
-          <a routerLink="/" class="font-mono text-[11px] text-accent hover:underline">
+          <a routerLink="/tienda" class="font-mono text-[11px] text-accent hover:underline">
             ← seguir comprando
           </a>
         </div>
@@ -38,12 +38,9 @@
             <div class="flex items-center gap-2.5">
               <span class="text-sm" style="color:var(--color-accent)">★</span>
               <small class="text-xs" style="color:var(--color-accent)">
-                Con esta compra sumás <strong>{{ loyaltyPts().toLocaleString('es-MX') }} puntos</strong>
+                Con esta compra sumas <strong>{{ loyaltyPts().toLocaleString('es-MX') }} puntos</strong>
               </small>
             </div>
-            <a class="font-mono text-[11px] hover:underline cursor-pointer" style="color:var(--color-accent)">
-              ver mis puntos →
-            </a>
           </div>
         } @else {
           <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl border border-line bg-surface-2">

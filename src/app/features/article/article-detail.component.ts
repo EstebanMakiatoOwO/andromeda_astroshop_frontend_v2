@@ -3,6 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Article } from '../../core/models/article.model';
 import { ArticlesService } from '../../core/services/articles.service';
+import { sanitizeRichHtml } from '../../core/utils/rich-html';
 import { switchMap } from 'rxjs';
 
 @Component({
@@ -125,7 +126,7 @@ export class ArticleDetailComponent implements OnInit {
       const escaped = a.coverImage.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       html = html.replace(new RegExp(`<img[^>]*src=["']${escaped}["'][^>]*>`, 'i'), '');
     }
-    return this.sanitizer.bypassSecurityTrustHtml(html);
+    return this.sanitizer.bypassSecurityTrustHtml(sanitizeRichHtml(html));
   });
 
   protected formatDate(raw: string): string {

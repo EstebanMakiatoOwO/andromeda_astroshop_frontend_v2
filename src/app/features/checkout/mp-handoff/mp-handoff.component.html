@@ -34,7 +34,7 @@
         <div class="flex justify-between text-xs">
           <span style="color:var(--color-accent)">★ Descuento puntos</span>
           <span class="font-medium" style="color:var(--color-accent)">
-            -${{ (discountMxn() / 100).toLocaleString('es-MX', { minimumFractionDigits: 2 }) }} MXN
+            -${{ discountMxn().toLocaleString('es-MX', { minimumFractionDigits: 2 }) }} MXN
           </span>
         </div>
       }

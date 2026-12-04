@@ -12,7 +12,7 @@ import { Component } from '@angular/core';
         // la única razón para crear cuenta
       </span>
       <h3 class="text-sm font-semibold" style="color:var(--color-accent)">
-        Sumá puntos de loyalty
+        Suma puntos de loyalty
       </h3>
 
       <div class="flex flex-col gap-3 mt-1">

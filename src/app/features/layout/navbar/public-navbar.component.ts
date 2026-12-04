@@ -1,4 +1,4 @@
-import { Component, DestroyRef, HostListener, computed, inject, input, signal } from '@angular/core';
+import { Component, DestroyRef, HostListener, computed, inject, input, signal, effect } from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Subject, debounceTime, distinctUntilChanged, filter, map, of, switchMap } from 'rxjs';
@@ -41,6 +41,14 @@ export class PublicNavbarComponent {
     { initialValue: this.router.url },
   );
 
+  // Close every menu after navigating, so links inside them don't leave them open
+  private readonly closeMenusOnNavigate = effect(() => {
+    this.currentUrl();
+    this.mobileMenuOpen.set(false);
+    this.userMenuOpen.set(false);
+    this.megaOpen.set(false);
+  });
+
   /**
    * The site is two "pages": the store (home "/", catalog, products, cart) and Andrómeda
    * (Conócenos, AstroTurismo…). Each one gets its own navbar, with a link to jump to the other.
@@ -48,7 +56,15 @@ export class PublicNavbarComponent {
   protected readonly inStore = computed(() => {
     if (!this.storeConfig.ecommerceEnabled()) return false;
     const path = this.currentUrl().split(/[?#]/)[0];
-    return path === '/' || ['/catalogo', '/productos', '/carrito'].some(p => path === p || path.startsWith(p + '/'));
+    return ['/tienda', '/catalogo', '/productos', '/carrito'].some(p => path === p || path.startsWith(p + '/'));
+  });
+
+  protected readonly firstName = computed(() => (this.auth.currentUser()?.name ?? '').trim().split(/\s+/)[0]);
+
+  // The store navbar has a second row on desktop; the layout and sticky elements read its
+  // height from --nav-h, which styles.css switches with this class.
+  private readonly syncNavHeight = effect(() => {
+    document.documentElement.classList.toggle('nav-store', this.inStore());
   });
 
   protected readonly landingLinks = [
@@ -118,6 +134,16 @@ export class PublicNavbarComponent {
     this.searchSubject.next(value.trim());
   }
 
+  protected goToProduct(product: PublicProduct): void {
+    this.router.navigate(['/productos', product.slug ?? product.id]);
+    this.clearSearch();
+  }
+
+  protected seeAllResults(): void {
+    this.router.navigate(['/catalogo'], { queryParams: { q: this.searchQuery().trim() } });
+    this.clearSearch();
+  }
+
   protected clearSearch(): void {
     this.searchQuery.set('');
     this.showDropdown.set(false);
@@ -153,6 +179,6 @@ export class PublicNavbarComponent {
   }
 
   protected formatPts(n: number): string {
-    return n.toLocaleString('es-AR');
+    return n.toLocaleString('es-MX');
   }
 }

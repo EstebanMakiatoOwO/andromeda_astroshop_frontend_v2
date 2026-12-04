@@ -37,8 +37,9 @@
   <!-- Prevent flash of wrong theme before Angular boots -->
   <script>
     (function () {
-      var t = localStorage.getItem('astroshop_theme') ?? 'dark';
-      if (t === 'light') document.documentElement.classList.add('light');
+      var t = null;
+      try { t = localStorage.getItem('astroshop_theme_v2'); } catch (e) {}
+      if (t !== 'dark') document.documentElement.classList.add('light');
     })();
   </script>
 </head>

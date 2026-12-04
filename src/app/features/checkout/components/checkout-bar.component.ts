@@ -1,23 +1,24 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LogoComponent } from '../../../shared/components/logo/logo.component';
+import { ThemeService } from '../../../core/services/theme.service';
 
-interface Step { n: number; label: string; }
+interface Step { n: number; label: string; short: string; }
 
 @Component({
   selector: 'app-checkout-bar',
   standalone: true,
-  imports: [RouterLink, LogoComponent],
+  imports: [RouterLink],
   templateUrl: './checkout-bar.component.html',
 })
 export class CheckoutBarComponent {
+  protected readonly theme = inject(ThemeService);
   step = input<number | null>(null);
 
   protected readonly steps: Step[] = [
-    { n: 1, label: 'Carrito' },
-    { n: 2, label: 'Envío' },
-    { n: 3, label: 'Pago · Mercado Pago' },
-    { n: 4, label: 'Confirmación' },
+    { n: 1, label: 'Carrito',             short: 'Carrito' },
+    { n: 2, label: 'Envío',               short: 'Envío' },
+    { n: 3, label: 'Pago · Mercado Pago', short: 'Pago' },
+    { n: 4, label: 'Confirmación',        short: 'Confirmación' },
   ];
 
   protected stateOf(n: number): 'done' | 'active' | 'next' {

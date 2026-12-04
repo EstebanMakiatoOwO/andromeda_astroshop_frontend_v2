@@ -35,7 +35,7 @@ export class GuiasListComponent implements OnInit {
 
   protected formatDate(raw: string): string {
     try {
-      return new Date(raw.replace(' ', 'T')).toLocaleDateString('es-AR', {
+      return new Date(raw.replace(' ', 'T')).toLocaleDateString('es-MX', {
         day: 'numeric', month: 'short', year: 'numeric',
       });
     } catch { return raw; }

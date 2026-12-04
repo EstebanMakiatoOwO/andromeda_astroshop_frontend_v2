@@ -36,7 +36,7 @@
              class="accent-accent w-3.5 h-3.5"
              [checked]="filters().onOrder"
              (change)="setOnOrder($event)" />
-      <span class="text-xs text-ink-2 flex-1 group-hover:text-ink-1 transition-colors">A pedido</span>
+      <span class="text-xs text-ink-2 flex-1 group-hover:text-ink-1 transition-colors">Bajo pedido</span>
       @if (facets()?.onOrderCount != null) {
         <span class="text-[10px] font-mono text-ink-3">({{ facets()!.onOrderCount }})</span>
       }

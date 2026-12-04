@@ -4,7 +4,7 @@
 
     <!-- Breadcrumb -->
     <p class="font-mono text-[11px] text-ink-3 mb-3">
-      <a routerLink="/" class="hover:text-accent transition-colors">inicio</a>
+      <a routerLink="/tienda" class="hover:text-accent transition-colors">tienda</a>
       <span class="mx-1.5">/</span>
       <span class="text-ink-2">catálogo</span>
     </p>
@@ -19,7 +19,7 @@
           } @else if (result()) {
             {{ result()!.total }} productos
             · {{ result()!.facets.inStockCount }} en stock
-            · {{ result()!.facets.onOrderCount }} a pedido
+            · {{ result()!.facets.onOrderCount }} bajo pedido
           }
         </small>
       </div>
@@ -42,7 +42,7 @@
              [value]="searchInput()"
              (input)="searchInput.set($any($event.target).value)"
              (keydown)="onSearchKeydown($event)"
-             class="flex-1 h-10 pl-4 pr-4 rounded-lg border border-line bg-surface-3
+             class="flex-1 min-w-0 h-10 pl-4 pr-4 rounded-lg border border-line bg-surface-3
                     text-sm text-ink-1 placeholder-ink-3
                     focus:outline-none focus:border-accent transition-colors" />
       <button (click)="onSearch()"
@@ -75,7 +75,7 @@
   <div class="flex">
 
     <!-- Sidebar desktop (lg+) -->
-    <aside class="hidden lg:block w-55 shrink-0 border-r border-line sticky top-12 self-start max-h-[calc(100vh-3rem)] overflow-y-auto">
+    <aside class="hidden lg:block w-55 shrink-0 border-r border-line sticky top-(--nav-h) self-start max-h-[calc(100vh-var(--nav-h))] overflow-y-auto">
       <app-catalog-filters
         [filters]="filters()"
         [categories]="categories()"
@@ -145,7 +145,7 @@
         <div class="flex flex-col items-center gap-3 py-20 text-center">
           <p class="text-base font-semibold text-ink-1">Sin resultados</p>
           <p class="text-sm text-ink-3 max-w-xs">
-            No encontramos productos con estos filtros. Probá con otros términos.
+            No encontramos productos con estos filtros. Prueba con otros términos.
           </p>
           <button (click)="onFiltersChange(DEFAULT_FILTERS)"
                   class="mt-2 px-4 py-2 rounded-lg border border-line text-xs text-ink-2
@@ -172,23 +172,25 @@
           }
         </div>
 
-        <!-- Callout "¿No encontrás lo que buscás?" -->
+        <!-- Callout "¿No encuentras lo que buscas?" -->
         @if (!loading() && result()!.products.length > 0) {
           <div class="mt-8 rounded-xl border p-5"
                style="border-color:color-mix(in oklch,var(--color-accent) 25%,var(--color-line));
                       background:color-mix(in oklch,var(--color-accent) 6%,transparent)">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="flex flex-col gap-1">
-                <h3 class="text-sm font-semibold text-ink-1">¿No encontrás lo que buscás?</h3>
+                <h3 class="text-sm font-semibold text-ink-1">¿No encuentras lo que buscas?</h3>
                 <p class="text-xs text-ink-3 leading-relaxed max-w-sm">
-                  Importamos a pedido equipamiento de Celestron, Meade y otras marcas.
-                  Te cotizamos en 24–48 hs.
+                  Importamos sobre pedido equipo de Celestron y otras marcas.
+                  Te cotizamos en 24–48 horas.
                 </p>
               </div>
-              <button class="shrink-0 px-4 py-2 rounded-lg border border-line text-xs text-ink-2
-                             hover:border-accent hover:text-ink-1 transition-colors">
+              <a href="https://wa.me/525512672026?text=Hola%2C%20quiero%20cotizar%20un%20equipo%20que%20no%20encontr%C3%A9%20en%20la%20tienda."
+                 target="_blank" rel="noopener"
+                 class="shrink-0 px-4 py-2 rounded-lg border border-line text-xs text-ink-2 text-center
+                        hover:border-accent hover:text-ink-1 transition-colors">
                 Pedir cotización
-              </button>
+              </a>
             </div>
           </div>
 

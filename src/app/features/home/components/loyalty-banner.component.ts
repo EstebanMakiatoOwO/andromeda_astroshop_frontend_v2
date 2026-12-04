@@ -1,8 +1,10 @@
 import { Component, signal, HostListener } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-loyalty-banner',
   standalone: true,
+  imports: [RouterLink],
   templateUrl: './loyalty-banner.component.html',
 })
 export class LoyaltyBannerComponent {

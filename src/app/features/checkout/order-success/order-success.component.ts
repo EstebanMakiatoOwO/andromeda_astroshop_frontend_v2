@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, computed } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CartService } from '../../../core/services/cart.service';
 import { PaymentService } from '../../../core/services/payment.service';
@@ -28,6 +28,25 @@ export class OrderSuccessComponent implements OnInit {
     { label: 'Despachado',     sub: 'FedEx / DHL',   done: false, active: false },
     { label: 'Entregado',      sub: 'est. 3-5 días', done: false, active: false },
   ];
+
+  protected readonly contact = {
+    phone:      '+525512672026',
+    phoneLabel: '+52 55 1267 2026',
+    whatsapp:   '525512672026',
+    email:      'astroshop@andromedaastroshop.com',
+  };
+
+  protected readonly whatsappUrl = computed(() => {
+    const n = this.order()?.orderNumber;
+    const text = n ? `Hola, tengo una duda sobre mi pedido #${n}.` : 'Hola, tengo una duda sobre mi pedido.';
+    return `https://wa.me/${this.contact.whatsapp}?text=${encodeURIComponent(text)}`;
+  });
+
+  protected readonly mailUrl = computed(() => {
+    const n = this.order()?.orderNumber;
+    const subject = n ? `Duda sobre mi pedido #${n}` : 'Duda sobre mi pedido';
+    return `mailto:${this.contact.email}?subject=${encodeURIComponent(subject)}`;
+  });
 
   protected statusLabel(status: string): string {
     const map: Record<string, string> = {

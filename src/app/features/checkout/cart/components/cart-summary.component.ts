@@ -21,10 +21,11 @@ export class CartSummaryComponent implements OnInit {
 
   checkout = output<{ pointsToRedeem: number; discountMxn: number }>();
 
-  protected readonly discountCode   = signal('');
   protected readonly pointsInput    = signal(0);
   protected readonly preview        = signal<RedeemPreview | null>(null);
   protected readonly previewLoading = signal(false);
+  /** True from the moment the points change until their preview arrives (covers the debounce too). */
+  protected readonly previewPending = signal(false);
   protected readonly loyaltyBalance = signal(0);
 
   protected readonly auth    = inject(PublicAuthService);
@@ -55,24 +56,33 @@ export class CartSummaryComponent implements OnInit {
       this.preview.set(result);
       if (result) this.pointsInput.set(result.pointsToRedeem); // clamp del back
       this.previewLoading.set(false);
+      this.previewPending.set(false);
     });
   }
 
-  protected onPointsChange(val: string): void {
-    const n = Math.max(0, Math.min(parseInt(val) || 0, this.loyaltyBalance()));
-    this.pointsInput.set(n);
-    this.points$.next(n);
+  protected onPointsChange(field: HTMLInputElement): void {
+    // Digits only (no "-", "e", decimals), capped at the balance
+    const digits = field.value.replace(/\D/g, '');
+    const n = Math.min(parseInt(digits, 10) || 0, this.loyaltyBalance());
+    // When the clamped value equals the previous one the [value] binding doesn't re-render,
+    // so the field could keep showing what was typed ("-5", "99999"): write it back directly
+    field.value = digits === '' ? '' : String(n);
+    this.requestPreview(n);
   }
 
   protected useAllPoints(): void {
-    const n = this.loyaltyBalance();
-    this.pointsInput.set(n);
-    this.points$.next(n);
+    this.requestPreview(this.loyaltyBalance());
   }
 
   protected clearPoints(): void {
-    this.pointsInput.set(0);
-    this.preview.set(null);
+    // Through the stream too, so a preview still in flight can't bring the discount back
+    this.requestPreview(0);
+  }
+
+  private requestPreview(points: number): void {
+    this.pointsInput.set(points);
+    this.previewPending.set(true);
+    this.points$.next(points);
   }
 
   protected get discountMxn(): number { return (this.preview()?.discountMxn ?? 0) / 100; }
@@ -82,6 +92,8 @@ export class CartSummaryComponent implements OnInit {
   protected fmt(mxn: number, usd: number): string { return this.currency.format(mxn, usd); }
 
   protected onCheckout(): void {
-    this.checkout.emit({ pointsToRedeem: this.pointsInput(), discountMxn: this.discountMxn });
+    if (this.previewPending()) return;
+    // Only redeem what the backend confirmed; a failed preview means no discount
+    this.checkout.emit({ pointsToRedeem: this.preview()?.pointsToRedeem ?? 0, discountMxn: this.discountMxn });
   }
 }

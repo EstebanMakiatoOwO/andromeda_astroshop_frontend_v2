@@ -98,8 +98,14 @@
         {{ formatPrice() }}
       </span>
     }
+    @if (!product().isInStock) {
+      <!-- La tarjeta completa ya es un enlace a la ficha, donde está el contacto para pedirlo -->
+      <span class="text-[10px] font-mono px-2 py-1 rounded-lg border border-line text-ink-3 shrink-0">
+        Consultar
+      </span>
+    } @else {
     <button (click)="onAddToCart($event)"
-            [disabled]="adding() || !product().isInStock"
+            [disabled]="adding()"
             class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs
                    transition-all shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
             [class.border-accent]="added()"
@@ -111,6 +117,7 @@
             [class.hover:text-accent]="!added()">
       {{ added() ? '✓' : adding() ? '…' : '+' }}
     </button>
+    }
   </div>
 
   @if (product().rating !== null) {

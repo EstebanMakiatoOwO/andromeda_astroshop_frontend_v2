@@ -23,6 +23,7 @@ export class CheckoutShippingComponent implements OnInit {
 
   protected readonly rates          = signal<ShippingRate[]>([]);
   protected readonly loadingRates   = signal(false);
+  protected readonly ratesError     = signal<string | null>(null);
   protected readonly selectedRateId = signal('');
   protected readonly submitted      = signal(false);
   protected readonly formValue      = signal<AddressFormValue | null>(null);
@@ -53,10 +54,12 @@ export class CheckoutShippingComponent implements OnInit {
 
   protected onFormChange(val: AddressFormValue): void {
     this.formValue.set(val);
-    if (val.cp && val.cp.length >= 5 && val.cp !== this.lastCp) {
-      this.lastCp = val.cp;
-      this.loadRates(val.cp);
-    }
+    if (val.cp === this.lastCp) return;
+    this.lastCp = val.cp;
+    // Never keep the rate of a previous postcode on screen while the new one is incomplete
+    this.rates.set([]);
+    this.ratesError.set(null);
+    if (val.cp.length === 5) this.loadRates(val.cp);
   }
 
   private loadRates(postcode: string): void {
@@ -78,13 +81,20 @@ export class CheckoutShippingComponent implements OnInit {
     this.loadingRates.set(true);
     this.shipping.estimate(postcode, productId, 1).subscribe({
       next: rates => {
+        if (postcode !== this.lastCp) return; // the user already typed another postcode
         this.rates.set(rates);
         if (rates.length) {
           this.selectedRateId.set(rates[0].carrierCode + '_' + rates[0].methodCode);
+        } else {
+          this.ratesError.set('No hay envíos disponibles para ese código postal. Revisa que sea correcto.');
         }
         this.loadingRates.set(false);
       },
-      error: () => this.loadingRates.set(false),
+      error: () => {
+        if (postcode !== this.lastCp) return;
+        this.ratesError.set('No pudimos calcular el envío para ese código postal. Revisa que sea correcto o intenta de nuevo.');
+        this.loadingRates.set(false);
+      },
     });
   }
 

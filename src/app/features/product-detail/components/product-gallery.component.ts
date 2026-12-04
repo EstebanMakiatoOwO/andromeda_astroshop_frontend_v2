@@ -38,12 +38,14 @@ import { AssetUrlPipe } from '../../../shared/pipes/asset-url.pipe';
       @if (images().length > 1) {
         <div class="flex gap-2">
           @for (img of images(); track $index; let i = $index) {
-            <button (click)="active.set(i)"
+            <button type="button" (click)="active.set(i)"
+                    [attr.aria-label]="'Ver imagen ' + (i + 1)"
+                    [attr.aria-pressed]="active() === i"
                     class="flex-1 aspect-square rounded-lg overflow-hidden border-2 transition-all"
                     [class.border-accent]="active() === i"
                     [class.border-transparent]="active() !== i"
                     [class.opacity-60]="active() !== i">
-              <img [src]="img | assetUrl" class="w-full h-full object-cover" />
+              <img [src]="img | assetUrl" alt="" class="w-full h-full object-cover" />
             </button>
           }
         </div>

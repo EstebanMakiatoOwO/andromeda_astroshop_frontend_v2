@@ -47,13 +47,16 @@
       </button>
 
       <!-- Dots -->
-      <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+      <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1">
         @for (slide of slides(); track slide.id; let i = $index) {
+          <!-- Área táctil de ~26px; el punto visible sigue midiendo 10px -->
           <button (click)="goTo(i)"
-                  class="h-2.5 rounded-full transition-all duration-300 border-none cursor-pointer bg-white"
+                  class="py-2 px-0.5 border-none bg-transparent cursor-pointer"
+                  [attr.aria-label]="'Banner ' + (i + 1)"
+                  [attr.aria-current]="i === current()">
+            <span class="block h-2.5 rounded-full bg-white transition-all duration-300"
                   [style.width]="i === current() ? '28px' : '10px'"
-                  [style.opacity]="i === current() ? '1' : '0.45'"
-                  [attr.aria-label]="'Banner ' + (i + 1)">
+                  [style.opacity]="i === current() ? '1' : '0.45'"></span>
           </button>
         }
       </div>

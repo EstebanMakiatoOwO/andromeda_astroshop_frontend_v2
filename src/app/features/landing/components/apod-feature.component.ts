@@ -21,7 +21,7 @@ export class ApodFeatureComponent implements OnInit {
   protected readonly photo   = signal<DrivePhoto | null>(null);
   protected readonly loading   = signal(true);
 
-  protected readonly today = new Date().toLocaleDateString('es-AR', {
+  protected readonly today = new Date().toLocaleDateString('es-MX', {
     day: '2-digit', month: 'short', year: 'numeric',
   });
 
@@ -39,7 +39,7 @@ export class ApodFeatureComponent implements OnInit {
   }
 
   protected formatDate(iso: string): string {
-    return new Date(iso).toLocaleDateString('es-AR', {
+    return new Date(iso).toLocaleDateString('es-MX', {
       day: 'numeric', month: 'short', year: 'numeric',
     });
   }

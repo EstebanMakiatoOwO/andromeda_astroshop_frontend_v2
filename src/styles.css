@@ -188,39 +188,12 @@
   animation: shimmer 1.6s ease-in-out infinite;
 }
 
-/* ── Page transitions (Router withViewTransitions) ── */
-@media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root) {
-    animation: warp-out 0.25s cubic-bezier(0.4, 0, 1, 1) both;
-  }
-  ::view-transition-new(root) {
-    animation: warp-in 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-}
-
-/* "Warp speed" page transition: outgoing page rushes toward the viewer and
-   blurs away, incoming page emerges from a blurred, zoomed-in state — evokes
-   a hyperspace jump without any extra DOM (pure transform/filter on the
-   browser's captured view-transition snapshots). */
-@keyframes warp-out {
-  to { opacity: 0; transform: scale(1.09); filter: blur(7px); }
-}
-
-@keyframes warp-in {
-  from { opacity: 0; transform: scale(0.94); filter: blur(9px); }
-}
-
-/* Full-viewport `filter: blur()` forces an expensive offscreen compositing
-   pass — fine on a desktop GPU, a frequent frame-drop source on Android.
-   Touch/narrow devices get the same scale+fade "rush" feel, no blur. */
-@media (prefers-reduced-motion: no-preference) and (max-width: 768px),
-       (prefers-reduced-motion: no-preference) and (pointer: coarse) {
-  @keyframes warp-out {
-    to { opacity: 0; transform: scale(1.04); }
-  }
-  @keyframes warp-in {
-    from { opacity: 0; transform: scale(0.97); }
-  }
+/* ── Altura del navbar fijo (public-navbar) ──
+   Una fila (h-18) en Andrómeda y en móvil; en la tienda, en desktop, se suma la fila de
+   categorías (h-11 + borde). El navbar pone la clase .nav-store en <html>. */
+:root { --nav-h: 4.5rem; }
+@media (min-width: 64rem) {
+  :root.nav-store { --nav-h: calc(4.5rem + 2.75rem + 1px); }
 }
 
 /* ── Descripción larga en HTML (Magento → product-tabs [innerHTML]) ──

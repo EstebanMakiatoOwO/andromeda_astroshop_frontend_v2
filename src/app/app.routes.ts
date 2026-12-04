@@ -36,6 +36,11 @@ export const routes: Routes = [
     children: [
       {
         path: '',
+        pathMatch: 'full',
+        redirectTo: 'conocenos',
+      },
+      {
+        path: 'tienda',
         component: HomeComponent,
       },
       {
@@ -62,10 +67,6 @@ export const routes: Routes = [
       {
         path: 'galeria',
         loadComponent: () => import('./features/landing/galeria.component').then(m => m.GaleriaComponent),
-      },
-      {
-        path: 'eventos',
-        loadComponent: () => import('./features/landing/eventos.component').then(m => m.EventosComponent),
       },
       {
         path: 'astroshop',

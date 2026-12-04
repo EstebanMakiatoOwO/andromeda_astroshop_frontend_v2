@@ -59,11 +59,6 @@ export class CatalogComponent implements OnInit {
       takeUntilDestroyed(this.destroyRef),
     ).subscribe(terms => { if (terms.length) this.popularSearches.set(terms); });
 
-    const p = this.route.snapshot.queryParams;
-    const initial = this.paramsToFilters(p);
-    this.filters.set(initial);
-    this.searchInput.set(initial.q);
-
     this.fetchSubject.pipe(
       debounceTime(300),
       switchMap(f => {
@@ -79,7 +74,16 @@ export class CatalogComponent implements OnInit {
       this.loading.set(false);
     });
 
-    this.fetchSubject.next(initial);
+    // Re-read the URL on every change, not only on load: the navbar's category and search links
+    // navigate to /catalogo?… while the catalog is already open, which reuses this component.
+    this.route.queryParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(p => {
+      const f = this.paramsToFilters(p);
+      // syncUrl() also lands here; skip it when the URL just mirrors the current filters
+      if (this.result() && JSON.stringify(this.filtersToParams(f)) === JSON.stringify(this.filtersToParams(this.filters()))) return;
+      this.filters.set(f);
+      this.searchInput.set(f.q);
+      this.fetchSubject.next(f);
+    });
   }
 
   protected onFiltersChange(f: CatalogFilters): void {
@@ -146,7 +150,7 @@ export class CatalogComponent implements OnInit {
     }
 
     if (f.inStock) chips.push({ label: 'En stock', key: 'inStock' });
-    if (f.onOrder) chips.push({ label: 'A pedido', key: 'onOrder' });
+    if (f.onOrder) chips.push({ label: 'Bajo pedido', key: 'onOrder' });
 
     if (f.minPrice != null || f.maxPrice != null) {
       const fmt = (n: number) => n.toLocaleString('es-MX');

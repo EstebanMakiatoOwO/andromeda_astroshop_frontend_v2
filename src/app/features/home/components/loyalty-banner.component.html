@@ -10,10 +10,10 @@
       </div>
       <div class="flex flex-col gap-0.5">
         <h3 class="text-sm font-semibold" style="color: var(--color-accent);">
-          Sumá puntos cada vez que comprás
+          Suma puntos cada vez que compras
         </h3>
         <small class="text-xs hidden sm:block" style="color: var(--color-accent); opacity: 0.8;">
-          Crear cuenta es opcional · ganás 1 pt cada $100 · canjeás por descuentos
+          Crear cuenta es opcional · ganas 1 pt cada $100 · canjéalos por descuentos
         </small>
       </div>
     </div>
@@ -24,13 +24,11 @@
                      hover:text-ink-1 hover:border-accent transition-colors text-center">
         Cómo funciona
       </button>
-      <button class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-medium text-white
-                     transition-colors text-center"
-              style="background-color: var(--color-accent);"
-              onmouseenter="this.style.backgroundColor='var(--color-accent-hover)'"
-              onmouseleave="this.style.backgroundColor='var(--color-accent)'">
+      <a routerLink="/login"
+         class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-medium text-white text-center
+                bg-accent hover:bg-accent-hover transition-colors">
         Crear cuenta
-      </button>
+      </a>
     </div>
   </div>
 </section>
@@ -68,7 +66,7 @@
           <div class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold text-white"
                style="background-color: var(--color-accent);">1</div>
           <div class="flex flex-col gap-1">
-            <p class="text-sm font-medium text-ink-1">Creá tu cuenta gratis</p>
+            <p class="text-sm font-medium text-ink-1">Crea tu cuenta gratis</p>
             <p class="text-xs text-ink-3 leading-relaxed">
               Registrarte es opcional, pero es la única forma de acumular puntos entre compras.
             </p>
@@ -79,9 +77,9 @@
           <div class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold text-white"
                style="background-color: var(--color-accent);">2</div>
           <div class="flex flex-col gap-1">
-            <p class="text-sm font-medium text-ink-1">Comprá y acumulá puntos</p>
+            <p class="text-sm font-medium text-ink-1">Compra y acumula puntos</p>
             <p class="text-xs text-ink-3 leading-relaxed">
-              Ganás <strong class="text-ink-2">1 punto por cada $100 MXN</strong> en tus pedidos.
+              Ganas <strong class="text-ink-2">1 punto por cada $100 MXN</strong> en tus pedidos.
               Los puntos se acreditan automáticamente al confirmar el pago.
             </p>
           </div>
@@ -93,7 +91,7 @@
           <div class="flex flex-col gap-1">
             <p class="text-sm font-medium text-ink-1">Canjeá por descuentos</p>
             <p class="text-xs text-ink-3 leading-relaxed">
-              Usá tus puntos acumulados como descuento en tu próxima compra.
+              Usa tus puntos acumulados como descuento en tu próxima compra.
               <strong class="text-ink-2">100 puntos = $100 MXN de descuento.</strong>
             </p>
           </div>

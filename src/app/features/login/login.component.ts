@@ -50,7 +50,7 @@ export class LoginComponent {
   protected readonly showDuplicateModal = signal(false);
   protected readonly duplicateEmail    = signal('');
 
-  private readonly returnUrl = this.route.snapshot.queryParams['returnUrl'] ?? '/';
+  private readonly returnUrl = this.route.snapshot.queryParams['returnUrl'] ?? '/tienda';
 
   protected readonly loginForm = this.fb.group({
     email:    ['', [Validators.required, Validators.email]],

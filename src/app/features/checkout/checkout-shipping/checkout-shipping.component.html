@@ -21,6 +21,8 @@
             <div class="w-4 h-4 rounded-full border-2 border-line border-t-accent animate-spin"></div>
             Calculando tarifas…
           </div>
+        } @else if (ratesError()) {
+          <p class="text-xs text-error py-2">{{ ratesError() }}</p>
         } @else if (rates().length === 0) {
           <p class="text-xs text-ink-3 py-2">
             Ingresa tu código postal para ver las opciones de envío disponibles.
@@ -91,7 +93,7 @@
           <div class="flex justify-between">
             <span style="color:var(--color-accent)">★ Descuento puntos</span>
             <span class="font-medium" style="color:var(--color-accent)">
-              -${{ (discountMxn / 100).toLocaleString('es-MX', { minimumFractionDigits: 2 }) }} MXN
+              -${{ discountMxn.toLocaleString('es-MX', { minimumFractionDigits: 2 }) }} MXN
             </span>
           </div>
         }

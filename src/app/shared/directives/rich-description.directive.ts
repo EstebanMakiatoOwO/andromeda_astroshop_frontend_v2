@@ -1,4 +1,5 @@
 import { Directive, ElementRef, NgZone, OnDestroy, effect, inject, input } from '@angular/core';
+import { sanitizeRichHtml } from '../../core/utils/rich-html';
 
 /**
  * Renders a product's long description and gives the `.asd` template its behaviour
@@ -9,8 +10,8 @@ import { Directive, ElementRef, NgZone, OnDestroy, effect, inject, input } from 
  *
  * The HTML is set with innerHTML directly instead of [innerHTML]: Angular's sanitizer would
  * strip <button>, <svg> and data-* attributes the template relies on. The real security filter
- * is the backend allowlist (CatalogManagement::sanitizeDescriptionHtml); harden() below only
- * repeats the most basic cleanup as a second layer.
+ * is the backend allowlist (CatalogManagement::sanitizeDescriptionHtml); sanitizeRichHtml() is a
+ * second layer that runs on an inert copy before it reaches the page.
  */
 @Directive({
   selector: '[appRichDescription]',
@@ -25,8 +26,7 @@ export class RichDescriptionDirective implements OnDestroy {
   constructor() {
     effect(() => {
       this.closeOpenDialogs();
-      this.host.innerHTML = this.html();
-      this.harden();
+      this.host.innerHTML = sanitizeRichHtml(this.html());
     });
 
     // Pure DOM work — no need to trigger Angular change detection on every click.
@@ -43,18 +43,6 @@ export class RichDescriptionDirective implements OnDestroy {
     this.host.removeEventListener('click', this.onClick);
     this.host.removeEventListener('keydown', this.onKeydown);
     this.host.removeEventListener('close', this.onDialogClose, true);
-  }
-
-  private harden(): void {
-    this.host.querySelectorAll('script, style, iframe, object, embed, form').forEach(el => el.remove());
-    this.host.querySelectorAll('*').forEach(el => {
-      for (const attr of Array.from(el.attributes)) {
-        const value = attr.value.trim().toLowerCase();
-        if (attr.name.toLowerCase().startsWith('on') || value.startsWith('javascript:')) {
-          el.removeAttribute(attr.name);
-        }
-      }
-    });
   }
 
   private readonly onClick = (event: MouseEvent): void => {

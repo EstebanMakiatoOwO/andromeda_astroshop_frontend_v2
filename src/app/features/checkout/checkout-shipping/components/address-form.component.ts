@@ -1,4 +1,5 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, OnInit, inject, input, output, signal } from '@angular/core';
+import { ShippingService } from '../../../../core/services/shipping.service';
 
 export interface AddressFormValue {
   name: string;
@@ -18,7 +19,9 @@ export interface AddressFormValue {
   standalone: true,
   templateUrl: './address-form.component.html',
 })
-export class AddressFormComponent {
+export class AddressFormComponent implements OnInit {
+  private readonly shipping = inject(ShippingService);
+
   submitted = input(false);
   formChange = output<AddressFormValue>();
 
@@ -32,7 +35,7 @@ export class AddressFormComponent {
     colonia: signal(''),
     city:    signal(''),
     state:   signal(''),
-    cp:      signal(''),
+    cp:      signal(this.shipping.lastPostcode()),
   };
 
   protected readonly states = [
@@ -43,8 +46,13 @@ export class AddressFormComponent {
     'Sinaloa','Sonora','Tabasco','Tamaulipas','Tlaxcala','Veracruz','Yucatán','Zacatecas',
   ];
 
+  ngOnInit(): void {
+    // A postcode carried over from the product page should load shipping rates right away
+    if (this.v.cp()) this.emit();
+  }
+
   protected set(key: keyof typeof this.v, val: string): void {
-    this.v[key].set(val);
+    this.v[key].set(key === 'cp' ? val.replace(/\D/g, '').slice(0, 5) : val);
     this.emit();
   }
 

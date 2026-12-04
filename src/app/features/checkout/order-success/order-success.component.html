@@ -46,7 +46,7 @@
         </div>
         <div class="rounded-lg px-3 py-1 text-xs font-mono"
              style="background:var(--color-success-soft);color:var(--color-success)">
-          {{ order()!.status }}
+          {{ statusLabel(order()!.status) }}
         </div>
       </div>
 
@@ -65,9 +65,48 @@
       }
     }
 
+    <!-- Ayuda -->
+    <div class="rounded-xl border border-line bg-surface-2 p-5 flex flex-col gap-3">
+      <div class="flex flex-col gap-0.5">
+        <h3 class="text-sm font-semibold text-ink-1">¿Dudas con tu pedido?</h3>
+        <p class="text-xs text-ink-3">
+          Escríbenos o llámanos{{ order() ? ' con tu número de orden #' + order()!.orderNumber : '' }} y te ayudamos.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <a [href]="whatsappUrl()" target="_blank" rel="noopener"
+           class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg border border-line bg-surface-1
+                  hover:border-accent transition-colors">
+          <span class="text-base" aria-hidden="true">💬</span>
+          <span class="flex flex-col min-w-0">
+            <span class="text-xs font-medium text-ink-1">WhatsApp</span>
+            <span class="text-[11px] text-ink-3 truncate">{{ contact.phoneLabel }}</span>
+          </span>
+        </a>
+        <a [href]="'tel:' + contact.phone"
+           class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg border border-line bg-surface-1
+                  hover:border-accent transition-colors">
+          <span class="text-base" aria-hidden="true">📞</span>
+          <span class="flex flex-col min-w-0">
+            <span class="text-xs font-medium text-ink-1">Llamar</span>
+            <span class="text-[11px] text-ink-3 truncate">{{ contact.phoneLabel }}</span>
+          </span>
+        </a>
+        <a [href]="mailUrl()"
+           class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg border border-line bg-surface-1
+                  hover:border-accent transition-colors">
+          <span class="text-base" aria-hidden="true">✉️</span>
+          <span class="flex flex-col min-w-0">
+            <span class="text-xs font-medium text-ink-1">Correo</span>
+            <span class="text-[11px] text-ink-3 truncate">{{ contact.email }}</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
     <!-- CTAs -->
     <div class="flex gap-3 justify-center pt-2">
-      <a routerLink="/"
+      <a routerLink="/tienda"
          class="px-5 py-2.5 rounded-lg text-sm font-medium text-white"
          style="background-color:var(--color-accent)">
         Volver a la tienda
