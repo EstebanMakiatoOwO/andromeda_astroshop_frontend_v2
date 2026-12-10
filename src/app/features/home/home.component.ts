@@ -18,6 +18,7 @@ import { CategoryTile, CategoryTilesComponent } from './components/category-tile
 import { FeaturedGridComponent } from './components/featured-grid.component';
 import { BrandsSectionComponent } from './components/brands-section.component';
 import { RanchoTeaserComponent } from '../landing/components/rancho-teaser.component';
+import { StoreContactCtaComponent } from '../../shared/components/store-contact-cta.component';
 
 @Component({
   selector: 'app-home',
@@ -32,6 +33,7 @@ import { RanchoTeaserComponent } from '../landing/components/rancho-teaser.compo
     FeaturedGridComponent,
     BrandsSectionComponent,
     RanchoTeaserComponent,
+    StoreContactCtaComponent,
   ],
   templateUrl: './home.component.html',
 })

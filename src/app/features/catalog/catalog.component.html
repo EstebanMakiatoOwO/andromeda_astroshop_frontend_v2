@@ -153,6 +153,7 @@
             Limpiar filtros
           </button>
         </div>
+        <app-store-contact-cta class="block" [query]="filters().q" />
 
       } @else {
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -172,27 +173,9 @@
           }
         </div>
 
-        <!-- Callout "¿No encuentras lo que buscas?" -->
+        <!-- Callout "¿No ves lo que buscas?" → WhatsApp -->
         @if (!loading() && result()!.products.length > 0) {
-          <div class="mt-8 rounded-xl border p-5"
-               style="border-color:color-mix(in oklch,var(--color-accent) 25%,var(--color-line));
-                      background:color-mix(in oklch,var(--color-accent) 6%,transparent)">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="flex flex-col gap-1">
-                <h3 class="text-sm font-semibold text-ink-1">¿No encuentras lo que buscas?</h3>
-                <p class="text-xs text-ink-3 leading-relaxed max-w-sm">
-                  Importamos sobre pedido equipo de Celestron y otras marcas.
-                  Te cotizamos en 24–48 horas.
-                </p>
-              </div>
-              <a href="https://wa.me/525512672026?text=Hola%2C%20quiero%20cotizar%20un%20equipo%20que%20no%20encontr%C3%A9%20en%20la%20tienda."
-                 target="_blank" rel="noopener"
-                 class="shrink-0 px-4 py-2 rounded-lg border border-line text-xs text-ink-2 text-center
-                        hover:border-accent hover:text-ink-1 transition-colors">
-                Pedir cotización
-              </a>
-            </div>
-          </div>
+          <app-store-contact-cta class="block mt-8" [query]="filters().q" />
 
           <!-- Paginación -->
           @if ((result()?.totalPages ?? 0) > 1) {

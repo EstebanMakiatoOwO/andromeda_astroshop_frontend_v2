@@ -9,6 +9,7 @@ import { PublicCategoriesService } from '../../core/services/public-categories.s
 import { CartService } from '../../core/services/cart.service';
 import { ProductCardComponent } from '../../shared/components/product-card.component';
 import { CatalogFiltersComponent } from './components/catalog-filters.component';
+import { StoreContactCtaComponent } from '../../shared/components/store-contact-cta.component';
 
 const POPULAR_SEARCHES_FALLBACK = [
   'NexStar 6SE', 'Dobsoniano 8"', 'Plössl 25mm', 'Bushnell 10×50', 'Filtro lunar',
@@ -24,7 +25,7 @@ const SORT_OPTIONS: { value: CatalogFilters['sortBy']; label: string }[] = [
 @Component({
   selector: 'app-catalog',
   standalone: true,
-  imports: [RouterLink, ProductCardComponent, CatalogFiltersComponent],
+  imports: [RouterLink, ProductCardComponent, CatalogFiltersComponent, StoreContactCtaComponent],
   templateUrl: './catalog.component.html',
 })
 export class CatalogComponent implements OnInit {
