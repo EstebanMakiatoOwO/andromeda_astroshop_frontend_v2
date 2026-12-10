@@ -196,8 +196,8 @@
         }
       </button>
 
-      <!-- Toggle de divisa — solo cuando ecommerce está activo -->
-      @if (inStore()) {
+      <!-- Toggle de divisa — solo cuando ecommerce está activo y USD habilitado -->
+      @if (inStore() && currency.usdEnabled) {
         <button (click)="currency.toggle()"
                 class="hidden lg:flex items-center h-9 rounded-full border border-line overflow-hidden shrink-0
                        text-[11px] font-mono transition-colors hover:border-accent">
@@ -373,8 +373,8 @@
         <!-- Acciones inferiores -->
         <div class="flex flex-wrap gap-2 items-center">
 
-          <!-- Divisa — solo cuando ecommerce está activo -->
-          @if (inStore()) {
+          <!-- Divisa — solo cuando ecommerce está activo y USD habilitado -->
+          @if (inStore() && currency.usdEnabled) {
             <button (click)="currency.toggle()"
                     class="flex items-center h-8 rounded border border-line overflow-hidden
                            text-[11px] font-mono transition-colors hover:border-accent">
