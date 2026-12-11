@@ -35,8 +35,8 @@ import { Component } from '@angular/core';
 })
 export class LoyaltyTeaserComponent {
   protected readonly perks = [
-    { value: '+100', label: 'pts de bienvenida al registrarte' },
+    { value: '+10',  label: 'pts de bienvenida al registrarte' },
     { value: '+1',   label: 'pt por cada $100 que gastás' },
-    { value: '$1',   label: 'de descuento por cada 10 pts canjeados' },
+    { value: '$1',   label: 'de descuento por cada pt canjeado' },
   ];
 }
