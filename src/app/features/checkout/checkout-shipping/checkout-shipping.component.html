@@ -12,45 +12,24 @@
 
       <app-address-form [submitted]="submitted()" (formChange)="onFormChange($event)" />
 
-      <!-- Métodos de envío -->
+      <!-- Envío: gratis a todo México -->
       <div class="rounded-xl border border-line bg-surface-2 p-5 flex flex-col gap-3">
         <h3 class="text-sm font-semibold text-ink-1">Método de envío</h3>
-
-        @if (loadingRates()) {
-          <div class="flex items-center gap-2 text-xs text-ink-3 py-2">
-            <div class="w-4 h-4 rounded-full border-2 border-line border-t-accent animate-spin"></div>
-            Calculando tarifas…
+        <div class="flex items-center gap-3 p-3 rounded-lg border border-accent bg-accent-soft">
+          <svg class="w-5 h-5 shrink-0" style="color:var(--color-accent)" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+          <div class="flex flex-col gap-0.5 flex-1">
+            <span class="text-xs font-medium text-ink-1">Envío gratis a todo México</span>
+            <span class="text-[11px] text-ink-3">Te enviamos la guía de rastreo cuando salga tu pedido.</span>
           </div>
-        } @else if (ratesError()) {
-          <p class="text-xs text-error py-2">{{ ratesError() }}</p>
-        } @else if (rates().length === 0) {
-          <p class="text-xs text-ink-3 py-2">
-            Ingresa tu código postal para ver las opciones de envío disponibles.
-          </p>
-        } @else {
-          @for (rate of rates(); track rate.carrierCode + '_' + rate.methodCode) {
-            <label class="flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors"
-                   [class.border-accent]="selectedRateId() === rate.carrierCode + '_' + rate.methodCode"
-                   [class.bg-accent-soft]="selectedRateId() === rate.carrierCode + '_' + rate.methodCode"
-                   [class.border-line]="selectedRateId() !== rate.carrierCode + '_' + rate.methodCode">
-              <input type="radio" name="shipping"
-                     [value]="rate.carrierCode + '_' + rate.methodCode"
-                     [checked]="selectedRateId() === rate.carrierCode + '_' + rate.methodCode"
-                     (change)="selectedRateId.set(rate.carrierCode + '_' + rate.methodCode)"
-                     class="accent-accent shrink-0" />
-              <div class="flex flex-col gap-0.5 flex-1">
-                <span class="text-xs font-medium text-ink-1">{{ rate.carrierTitle }} · {{ rate.methodTitle }}</span>
-              </div>
-              <span class="text-sm font-semibold text-ink-1 shrink-0">
-                ${{ rate.price.toLocaleString('es-MX', { minimumFractionDigits: 2 }) }} MXN
-              </span>
-            </label>
-          }
-        }
+          <span class="text-sm font-semibold shrink-0" style="color:var(--color-accent)">Gratis</span>
+        </div>
       </div>
 
       <button (click)="onContinue()"
-              [disabled]="loadingRates() || rates().length === 0"
               class="w-full h-11 rounded-lg text-sm font-medium text-white transition-colors
                      disabled:opacity-40 disabled:cursor-not-allowed"
               style="background-color:var(--color-accent);"
@@ -83,12 +62,10 @@
           <span class="text-ink-2">Subtotal</span>
           <span class="text-ink-1">${{ subtotalMxn.toLocaleString('es-MX', { minimumFractionDigits: 2 }) }} MXN</span>
         </div>
-        @if (selectedRate()) {
-          <div class="flex justify-between">
-            <span class="text-ink-2">Envío · {{ selectedRate()!.carrierTitle }}</span>
-            <span class="text-ink-1">${{ shippingMxn.toLocaleString('es-MX', { minimumFractionDigits: 2 }) }} MXN</span>
-          </div>
-        }
+        <div class="flex justify-between">
+          <span class="text-ink-2">Envío</span>
+          <span class="font-medium" style="color:var(--color-accent)">Gratis</span>
+        </div>
         @if (discountMxn > 0) {
           <div class="flex justify-between">
             <span style="color:var(--color-accent)">★ Descuento puntos</span>

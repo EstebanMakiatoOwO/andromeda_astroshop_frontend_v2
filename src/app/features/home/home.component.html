@@ -4,6 +4,15 @@
 
   <app-store-highlights />
 
+  <!-- Solo con suficientes productos para no verse vacío -->
+  @if (popularProducts().length >= 4) {
+    <app-product-carousel
+      title="Lo más buscado"
+      subtitle="Los favoritos de nuestra comunidad"
+      [products]="popularProducts()"
+    />
+  }
+
   @if (categoryTiles().length > 1) {
     <app-category-tiles [tiles]="categoryTiles()" />
   }
@@ -25,15 +34,7 @@
     <app-loyalty-banner />
   }
 
-  <!-- Carruseles solo cuando tienen suficientes productos para no verse vacíos -->
-  @if (popularProducts().length >= 4) {
-    <app-product-carousel
-      title="Lo más buscado"
-      subtitle="Los favoritos de nuestra comunidad"
-      [products]="popularProducts()"
-    />
-  }
-
+  <!-- Solo con suficientes productos para no verse vacío -->
   @if (newProducts().length >= 4) {
     <div class="bg-surface-2 border-t border-b border-line">
       <app-product-carousel

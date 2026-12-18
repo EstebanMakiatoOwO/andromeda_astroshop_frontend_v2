@@ -5,6 +5,7 @@ import { AssetUrlPipe } from '../pipes/asset-url.pipe';
 import { StarRatingComponent } from './star-rating.component';
 import { CurrencyService } from '../../core/services/currency.service';
 import { CartService } from '../../core/services/cart.service';
+import { discountPct } from '../utils/sale-price';
 
 @Component({
   selector: 'app-product-card',
@@ -65,5 +66,11 @@ export class ProductCardComponent implements OnDestroy {
   protected formatSalePrice(): string {
     const p = this.product();
     return this.currency.format(p.salePriceMxn ?? p.priceMxn, p.salePriceUsd ?? p.priceUsd);
+  }
+
+  /** "-10%" en el badge; "OFERTA" si no se puede calcular. */
+  protected saleBadge(): string {
+    const pct = discountPct(this.product());
+    return pct > 0 ? `-${pct}%` : 'OFERTA';
   }
 }

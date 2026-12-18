@@ -1,9 +1,11 @@
 @if (loading()) {
-  <div class="bg-surface-2 border-b border-line animate-pulse" style="aspect-ratio:3/2 ; width:100%"></div>
+  <!-- Mismo tamaño que el carrusel cargado, para que la página no brinque -->
+  <div class="bg-surface-2 border-b border-line animate-pulse w-full aspect-[768/1376] md:aspect-[1440/411]"></div>
 } @else if (slides().length === 0) {
   <div class="hidden"></div>
 } @else {
-  <div class="relative overflow-hidden border-b border-line w-full bg-black select-none aspect-9/16 md:aspect-16/5"
+  <!-- Proporción exacta de los banners (1440×411 computadora, 768×1376 celular): sin recortes -->
+  <div class="relative overflow-hidden border-b border-line w-full bg-black select-none aspect-[768/1376] md:aspect-[1440/411]"
        (touchstart)="onTouchStart($event)"
        (touchend)="onTouchEnd($event)">
 

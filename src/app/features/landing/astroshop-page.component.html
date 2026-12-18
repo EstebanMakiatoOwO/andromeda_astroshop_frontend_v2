@@ -15,33 +15,54 @@
   </div>
 
   <div heroBanner class="w-full">
-    <app-hero-carousel [offline]="true" [images]="banners" />
+    <!-- Banners del admin (Content → AstroShop → Banners), los mismos que el inicio de la tienda -->
+    <app-hero-carousel />
   </div>
 </app-landing-hero>
 
 <div class="max-w-5xl mx-auto px-4 md:px-6 py-16">
 
-  <!-- Próximamente -->
-  <div class="text-center mb-14">
-    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs font-medium mb-6"
+  <!-- La tienda ya está abierta -->
+  <div class="text-center mb-12 flex flex-col items-center">
+    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs font-semibold mb-6"
           style="border-color:color-mix(in oklch,var(--color-accent) 30%,transparent);
                  background:var(--color-accent-soft); color:var(--color-accent)">
-      Próximamente
+      <span class="relative flex h-2 w-2" aria-hidden="true">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background:var(--color-accent)"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2" style="background:var(--color-accent)"></span>
+      </span>
+      ¡Ya disponible!
     </span>
-    <h2 class="text-2xl font-bold text-ink-1 mb-3">Nuestra tienda está en camino</h2>
-    <p class="text-sm text-ink-3 max-w-md mx-auto">
-      Estamos preparando un catálogo cuidadosamente seleccionado para astrónomos de todos los niveles.
+    <h2 class="text-2xl md:text-3xl font-bold text-ink-1 mb-3">Nuestra tienda ya está abierta</h2>
+    <p class="text-sm md:text-base text-ink-2 max-w-lg mx-auto mb-6">
+      Compra en línea telescopios, cámaras, monturas y accesorios de más de 100 marcas,
+      con envío y seguro gratis ya incluidos en el precio.
     </p>
+    <a routerLink="/tienda"
+       class="group inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white text-base font-semibold transition-colors"
+       style="background-color:var(--color-accent)"
+       onmouseenter="this.style.backgroundColor='var(--color-accent-hover)'"
+       onmouseleave="this.style.backgroundColor='var(--color-accent)'">
+      Ir a la tienda
+      <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+    </a>
   </div>
 
-  <!-- Categorías -->
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-14">
-    @for (cat of categories; track cat.label) {
-      <div class="rounded-xl border border-line bg-surface-2 px-4 py-6 text-center hover:border-accent transition-colors">
-        <p class="text-sm font-medium text-ink-2">{{ cat.label }}</p>
-      </div>
-    }
-  </div>
+  <!-- Categorías → catálogo filtrado -->
+  @if (categories().length) {
+    <p class="font-mono text-xs mb-4 text-center" style="color:var(--color-accent)">// compra por categoría</p>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-14">
+      @for (cat of categories(); track cat.id) {
+        <a routerLink="/catalogo" [queryParams]="{ cat: cat.id }"
+           class="group rounded-xl border border-line bg-surface-2 px-4 py-6 flex flex-col items-center gap-2 text-center
+                  hover:border-accent hover:-translate-y-0.5 hover:shadow-lg transition-all">
+          <span class="text-3xl" aria-hidden="true">{{ cat.icon }}</span>
+          <span class="text-base font-semibold text-ink-1">{{ cat.label }}</span>
+          <span class="text-xs text-accent font-medium opacity-80 group-hover:opacity-100">Ver productos →</span>
+        </a>
+      }
+    </div>
+  }
 
   <!-- Carrusel de marcas -->
   <div class="mb-14">

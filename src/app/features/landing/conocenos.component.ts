@@ -31,7 +31,7 @@ export class ConocenosComponent {
     {
       year: '8 Marzo 2020',
       title: 'Se funda Andrómeda AstroShop',
-      body: 'Justo antes de la pandemia decidimos dar el gran paso: cambiar el nombre y crear una tienda especializada en equipos astronómicos y astrofotografía importados desde Estados Unidos.',
+      body: 'Justo antes de la pandemia decidimos dar el gran paso: cambiar el nombre y crear una tienda especializada en equipos astronómicos y astrofotografía.',
     },
     {
       year: '2021',
@@ -66,7 +66,7 @@ export class ConocenosComponent {
   ];
 
   protected readonly verticales = [
-    { tag: 'tienda',       name: 'AstroShop',    accent: BRAND_ACCENTS.shop,    route: '/astroshop',    cta: 'Ir a la tienda',     body: 'Telescopios, cámaras dedicadas, monturas y accesorios de marcas oficiales importados desde EE.UU.',       img: '/Banners/S30-PRO-_1_.webp' },
+    { tag: 'tienda',       name: 'AstroShop',    accent: BRAND_ACCENTS.shop,    route: '/astroshop',    cta: 'Ir a la tienda',     body: 'La tienda #1 de Astrofotografía en México. Especialistas en telescopios, cámaras dedicadas, monturas y asesoría experta para revelar los secretos del universo. Elevamos tus capturas del cosmos al siguiente nivel.',       img: '/Astroshop/astroshop-conocenos.webp' },
     { tag: 'experiencias', name: 'AstroTurismo', accent: BRAND_ACCENTS.turismo, route: '/astroturismo', cta: 'Ver experiencias',    body: 'Noches de observación, campamentos astronómicos, astrofotografía y charlas bajo los cielos más oscuros.', img: '/Astroturismo/astroturismo-1.webp' },
     { tag: 'domos',        name: 'AstroDome',    accent: BRAND_ACCENTS.dome,    route: '/astrodome',    cta: 'Pedir cotización',    body: 'Planetario móvil itinerante para escuelas, universidades, festivales y eventos corporativos.',              img: '/Astrodome/astrodome_dome.webp' },
   ];

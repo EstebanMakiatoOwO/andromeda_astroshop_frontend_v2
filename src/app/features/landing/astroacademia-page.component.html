@@ -1,0 +1,41 @@
+<app-landing-hero
+  kicker="// cursos"
+  title="AstroAcademia"
+  desc="Cursos de astronomía y astrofotografía con el equipo de Andrómeda. Aprende a tu ritmo y lleva tus observaciones y capturas del cosmos al siguiente nivel."
+  [accent]="accent"
+  [minHeight]="280"
+/>
+
+<div class="max-w-5xl mx-auto px-4 md:px-6 py-16">
+
+  <div class="rounded-2xl border border-dashed border-line bg-surface-2 p-8 md:p-12 text-center mb-14">
+    <span class="inline-block font-mono text-xs px-3 py-1 rounded-full mb-4 text-white"
+          [style.background-color]="accent">próximamente</span>
+    <h2 class="text-2xl font-bold text-ink-1 mb-3">Estamos preparando nuestros cursos</h2>
+    <p class="text-sm text-ink-2 max-w-xl mx-auto mb-6">
+      Muy pronto podrás inscribirte y comprar aquí los cursos de AstroAcademia.
+      Déjanos tu WhatsApp y te avisamos en cuanto abran las inscripciones.
+    </p>
+    <a [href]="avisameUrl" target="_blank" rel="noopener"
+       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-white text-sm font-medium transition-opacity hover:opacity-90"
+       [style.background-color]="accent">
+      Avísame cuando abran
+    </a>
+  </div>
+
+  <div class="text-center mb-8">
+    <p class="font-mono text-xs mb-2" [style.color]="accent">// lo que vas a aprender</p>
+    <h2 class="text-xl font-bold text-ink-1">Lo que viene</h2>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    @for (a of areas; track a.title) {
+      <div class="rounded-xl border border-line bg-surface-2 p-6 flex flex-col gap-3">
+        <span class="text-3xl">{{ a.icon }}</span>
+        <h3 class="font-semibold text-ink-1">{{ a.title }}</h3>
+        <p class="text-xs text-ink-3 leading-relaxed flex-1">{{ a.desc }}</p>
+      </div>
+    }
+  </div>
+
+</div>

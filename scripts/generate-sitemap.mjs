@@ -18,6 +18,7 @@ const STATIC = [
   { path: '/astroshop',    priority: '0.8', changefreq: 'monthly' },
   { path: '/astroturismo', priority: '0.8', changefreq: 'monthly' },
   { path: '/astrodome',    priority: '0.8', changefreq: 'monthly' },
+  { path: '/astroacademia', priority: '0.7', changefreq: 'monthly' },
   { path: '/rancho',       priority: '0.8', changefreq: 'monthly' },
   { path: '/guias',        priority: '0.7', changefreq: 'weekly'  },
   { path: '/galeria',      priority: '0.6', changefreq: 'daily'   },

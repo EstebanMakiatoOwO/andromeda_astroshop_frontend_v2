@@ -8,9 +8,9 @@ import { Component } from '@angular/core';
 })
 export class StoreHighlightsComponent {
   protected readonly items = [
-    { icon: 'truck',  title: 'Envío a todo México',     text: 'FedEx y DHL, cotizado al momento' },
+    { icon: 'truck',  title: 'Envío y seguro gratis',   text: 'Ya incluidos en todos los precios' },
     { icon: 'lock',   title: 'Pago seguro',             text: 'Con MercadoPago' },
-    { icon: 'shield', title: 'Garantía de fábrica',     text: 'Marcas oficiales importadas de EE.UU.' },
+    { icon: 'shield', title: 'Garantía de fábrica',     text: 'Solo marcas oficiales' },
     { icon: 'star',   title: 'Gana puntos',             text: 'Canjéalos en tus próximas compras' },
   ] as const;
 }

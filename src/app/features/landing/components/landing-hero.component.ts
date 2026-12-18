@@ -7,6 +7,7 @@ export const BRAND_ACCENTS = {
   shop:    'oklch(0.55 0.16 290)',
   turismo: 'oklch(0.58 0.15 245)',
   dome:    'oklch(0.50 0.16 275)',
+  academia: 'oklch(0.56 0.13 200)',
 } as const;
 
 @Component({

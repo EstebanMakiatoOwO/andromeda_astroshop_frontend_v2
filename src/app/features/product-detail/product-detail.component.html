@@ -99,8 +99,15 @@
 
           <!-- Precio -->
           <div class="flex flex-col gap-1">
-            <div class="flex items-baseline gap-3">
-              <span class="text-3xl font-semibold text-ink-1">{{ formatPrice(product()!) }}</span>
+            <div class="flex items-baseline gap-3 flex-wrap">
+              @if (onSale(product()!)) {
+                <span class="text-3xl font-semibold" style="color:var(--color-accent)">{{ formatEffective(product()!) }}</span>
+                <span class="text-base text-ink-3 line-through">{{ formatPrice(product()!) }}</span>
+                <span class="self-center text-xs font-bold px-2 py-0.5 rounded-full text-white"
+                      style="background-color:var(--color-accent)">-{{ discountPct(product()!) }}%</span>
+              } @else {
+                <span class="text-3xl font-semibold text-ink-1">{{ formatPrice(product()!) }}</span>
+              }
             </div>
             <small class="text-xs text-ink-3">
               Pago en una sola exhibición
@@ -227,7 +234,10 @@
                       {{ p.name }}
                     </span>
                     <span class="text-xs font-semibold" style="color:var(--color-accent)">
-                      {{ formatPrice(p) }}
+                      {{ formatEffective(p) }}
+                      @if (onSale(p)) {
+                        <span class="ml-1 font-normal text-ink-3 line-through">{{ formatPrice(p) }}</span>
+                      }
                     </span>
                   </div>
                   <svg class="w-4 h-4 text-ink-3 group-hover:text-accent transition-colors shrink-0"
@@ -241,11 +251,16 @@
           </div>
         }
 
-        <!-- Calculadora de envío -->
+        <!-- Envío gratis (Skydropx desactivado: ya no se cotiza por código postal) -->
         @if (!soldOut()) {
-          <app-shipping-calculator
-            [productId]="product()!.id"
-            [qty]="qty()" />
+          <div class="flex items-center gap-2 rounded-xl border border-line bg-surface-2 px-4 py-3">
+            <svg class="w-4 h-4 shrink-0" style="color:var(--color-accent)" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            <span class="text-sm text-ink-1"><strong>Envío y seguro gratis</strong> a todo México · ya incluidos en el precio</span>
+          </div>
         }
 
         <!-- Trust badges -->
@@ -285,7 +300,14 @@
               <div class="p-3 flex flex-col gap-1">
                 <p class="text-xs font-medium text-ink-1 line-clamp-2">{{ p.name }}</p>
                 <div class="flex items-center justify-between mt-0.5">
-                  <span class="text-sm font-semibold text-ink-1">{{ formatPrice(p) }}</span>
+                  @if (onSale(p)) {
+                    <span class="flex flex-col leading-tight">
+                      <span class="text-sm font-semibold" style="color:var(--color-accent)">{{ formatEffective(p) }}</span>
+                      <span class="text-[10px] text-ink-3 line-through">{{ formatPrice(p) }}</span>
+                    </span>
+                  } @else {
+                    <span class="text-sm font-semibold text-ink-1">{{ formatPrice(p) }}</span>
+                  }
                   <button (click)="cartService.addItem(p.id, 1).subscribe(); $event.preventDefault(); $event.stopPropagation()"
                           class="w-6 h-6 rounded border border-line text-xs text-ink-3
                                  hover:border-accent hover:text-accent transition-colors flex items-center justify-center">

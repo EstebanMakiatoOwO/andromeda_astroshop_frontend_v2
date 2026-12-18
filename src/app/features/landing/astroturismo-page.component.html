@@ -17,6 +17,66 @@
 
 <div class="max-w-5xl mx-auto px-4 md:px-6 py-16">
 
+  <!-- Agenda: banners con "Dónde se muestra = AstroTurismo" en Admin → Banners -->
+  <section class="mb-16" aria-labelledby="agenda-title">
+    <div class="text-center mb-8">
+      <p class="font-mono text-xs mb-2" style="color:var(--color-accent)">// agenda</p>
+      <h2 id="agenda-title" class="text-2xl font-bold text-ink-1">Próximos eventos y experiencias</h2>
+    </div>
+
+    @if (agenda(); as banners) {
+      @if (banners.length) {
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          @for (b of banners; track b.id) {
+            <ng-template #bannerImg>
+              <picture>
+                @if (b.mobileImageUrl) {
+                  <source media="(max-width: 767px)" [srcset]="b.mobileImageUrl" />
+                }
+                <img [src]="b.imageUrl" [alt]="b.title" loading="lazy"
+                     class="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.02]" />
+              </picture>
+            </ng-template>
+            @if (b.linkUrl && isExternal(b.linkUrl)) {
+              <a [href]="b.linkUrl" target="_blank" rel="noopener"
+                 class="group block rounded-xl overflow-hidden border border-line hover:shadow-xl transition-shadow">
+                <ng-container [ngTemplateOutlet]="bannerImg" />
+              </a>
+            } @else if (b.linkUrl) {
+              <a [routerLink]="b.linkUrl"
+                 class="group block rounded-xl overflow-hidden border border-line hover:shadow-xl transition-shadow">
+                <ng-container [ngTemplateOutlet]="bannerImg" />
+              </a>
+            } @else {
+              <div class="group rounded-xl overflow-hidden border border-line">
+                <ng-container [ngTemplateOutlet]="bannerImg" />
+              </div>
+            }
+          }
+        </div>
+      } @else {
+        <div class="rounded-2xl border border-dashed border-line bg-surface-2 p-8 md:p-10 text-center">
+          <span class="inline-block font-mono text-xs px-3 py-1 rounded-full mb-4 text-white"
+                style="background-color:var(--color-accent)">próximamente</span>
+          <h3 class="font-bold text-ink-1 mb-2">Estamos armando la agenda del año</h3>
+          <p class="text-sm text-ink-2 max-w-lg mx-auto mb-5">
+            Muy pronto publicaremos aquí las fechas de nuestras noches de observación, campamentos,
+            talleres y demás experiencias bajo el cielo.
+          </p>
+          <a [href]="avisameAgendaUrl" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-line text-sm font-medium text-ink-1 hover:border-accent transition-colors">
+            Avísame por WhatsApp
+          </a>
+        </div>
+      }
+    } @else {
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" aria-hidden="true">
+        <div class="aspect-video rounded-xl bg-surface-2 border border-line animate-pulse"></div>
+        <div class="aspect-video rounded-xl bg-surface-2 border border-line animate-pulse"></div>
+      </div>
+    }
+  </section>
+
   <div class="text-center mb-12">
     <p class="font-mono text-xs mb-2" style="color:var(--color-accent)">// experiencias</p>
     <h2 class="text-2xl font-bold text-ink-1 mb-3">¿Qué puedes vivir con nosotros?</h2>
@@ -24,13 +84,48 @@
 
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
     @for (exp of experiences; track exp.title) {
-      <div class="rounded-xl border border-line bg-surface-2 p-6 flex flex-col gap-3 hover:border-accent transition-colors">
-        <span class="text-3xl">{{ exp.icon }}</span>
-        <h3 class="font-semibold text-ink-1">{{ exp.title }}</h3>
-        <p class="text-xs text-ink-3 leading-relaxed flex-1">{{ exp.desc }}</p>
-      </div>
+      @if (exp.anchor) {
+        <a [href]="'#' + exp.anchor" (click)="scrollTo(exp.anchor, $event)"
+           class="rounded-xl border border-line bg-surface-2 p-6 flex flex-col gap-3 hover:border-accent transition-colors cursor-pointer">
+          <span class="text-3xl">{{ exp.icon }}</span>
+          <h3 class="font-semibold text-ink-1">{{ exp.title }}</h3>
+          <p class="text-xs text-ink-3 leading-relaxed flex-1">{{ exp.desc }}</p>
+          <span class="font-mono text-xs" style="color:var(--color-accent)">{{ exp.cta }} →</span>
+        </a>
+      } @else {
+        <div class="rounded-xl border border-line bg-surface-2 p-6 flex flex-col gap-3 hover:border-accent transition-colors">
+          <span class="text-3xl">{{ exp.icon }}</span>
+          <h3 class="font-semibold text-ink-1">{{ exp.title }}</h3>
+          <p class="text-xs text-ink-3 leading-relaxed flex-1">{{ exp.desc }}</p>
+        </div>
+      }
     }
   </div>
+
+  <!-- Boletos de campamentos (venta próximamente) -->
+  <section id="boletos" class="mb-14 scroll-mt-24" aria-labelledby="boletos-title">
+    <div class="rounded-2xl border border-line bg-surface-2 overflow-hidden grid grid-cols-1 md:grid-cols-2">
+      <img src="/Astroturismo/astroturismo-2.webp" alt="Campamento astronómico Andrómeda"
+           class="w-full h-56 md:h-full object-cover" loading="lazy" />
+      <div class="p-8 flex flex-col gap-3 justify-center">
+        <p class="font-mono text-xs" style="color:var(--color-accent)">// boletos</p>
+        <h2 id="boletos-title" class="text-xl font-bold text-ink-1">Campamentos astronómicos</h2>
+        <span class="self-start font-mono text-xs px-3 py-1 rounded-full text-white"
+              style="background-color:var(--color-accent)">venta de boletos próximamente</span>
+        <p class="text-sm text-ink-2 leading-relaxed">
+          Muy pronto podrás comprar aquí tus boletos de entrada a nuestros campamentos bajo cielos oscuros.
+          Mientras tanto, escríbenos y te apartamos un lugar.
+        </p>
+        <a [href]="boletosUrl" target="_blank" rel="noopener"
+           class="self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-white text-sm font-medium transition-colors"
+           style="background-color:var(--color-accent)"
+           onmouseenter="this.style.backgroundColor='var(--color-accent-hover)'"
+           onmouseleave="this.style.backgroundColor='var(--color-accent)'">
+          Quiero apartar mi lugar
+        </a>
+      </div>
+    </div>
+  </section>
 
   <!-- Collage de imágenes -->
   <div class="mb-14">

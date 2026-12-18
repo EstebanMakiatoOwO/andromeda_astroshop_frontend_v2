@@ -59,7 +59,7 @@
     @if (product().isOnSale) {
       <span class="absolute top-2 right-2 z-20 text-[10px] font-bold px-2 py-0.5 rounded-full text-white"
             style="background-color:var(--color-accent)">
-        OFERTA
+        {{ saleBadge() }}
       </span>
     }
   </div>

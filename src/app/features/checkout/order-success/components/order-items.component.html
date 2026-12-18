@@ -28,7 +28,11 @@
     </div>
     <div class="flex justify-between">
       <span class="text-ink-2">Envío</span>
-      <span class="text-ink-1">{{ fmt(shippingMxn(), shippingUsd()) }}</span>
+      @if (shippingMxn() > 0) {
+        <span class="text-ink-1">{{ fmt(shippingMxn(), shippingUsd()) }}</span>
+      } @else {
+        <span class="font-medium" style="color:var(--color-accent)">Gratis</span>
+      }
     </div>
     <div class="flex justify-between pt-2.5 border-t border-dashed border-line">
       <strong class="text-sm text-ink-1">Total pagado</strong>

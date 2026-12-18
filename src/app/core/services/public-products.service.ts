@@ -18,6 +18,9 @@ function mapRelated(rp: any) {
     priceMxn: rp.priceMxn ?? rp.price ?? 0,
     priceUsd: rp.priceUsd ?? rp.price ?? 0,
     image:    rp.image ?? null,
+    isOnSale:     rp.isOnSale ?? false,
+    salePriceMxn: rp.salePriceMxn ?? null,
+    salePriceUsd: rp.salePriceUsd ?? null,
   };
 }
 

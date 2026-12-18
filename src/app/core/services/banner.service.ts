@@ -12,8 +12,12 @@ export interface Banner {
   linkUrl: string | null;
   sortOrder: number;
   isActive: number;
+  /** Dónde se muestra: 'home' (carrusel) o 'astroturismo' (agenda de eventos). */
+  placement?: BannerPlacement;
   createdAt: string;
 }
+
+export type BannerPlacement = 'home' | 'astroturismo';
 
 export interface BannerRequest {
   title: string;
@@ -30,8 +34,8 @@ export class BannerService {
   private readonly base      = `${environment.apiBase}/api/v1`;
   private readonly adminBase = `${environment.apiBase}/api/v1/admin`;
 
-  getBanners(): Observable<Banner[]> {
-    return this.http.get<Banner[]>(`${this.base}/banners`);
+  getBanners(placement: BannerPlacement = 'home'): Observable<Banner[]> {
+    return this.http.get<Banner[]>(`${this.base}/banners`, { params: { placement } });
   }
 
   createBanner(req: BannerRequest): Observable<Banner> {

@@ -1,7 +1,7 @@
 <section class="border-t border-line py-10 md:py-14">
 
   <p class="font-mono text-[10px] text-ink-3 text-center uppercase tracking-widest mb-8">
-    Algunas de las marcas  que manejamos
+    Manejamos más de 100 marcas · aquí algunas
   </p>
 
   <div class="relative w-full overflow-hidden">
@@ -13,19 +13,25 @@
 
     <div class="flex brand-scroll-track" style="width: max-content; gap: 10px;">
       @for (brand of track(); track $index) {
-        <!-- Blanco fijo en ambos temas: los logos de las marcas están hechos para fondo claro -->
+        @let logo = brandLogo(brand, isDark());
+        <!-- Modo oscuro: logo claro sobre fondo negro si la marca lo tiene; si no, el logo normal sobre blanco -->
         <div class="flex flex-col items-center justify-center gap-1.5
-                    px-5 py-3 rounded-xl border border-line bg-white
+                    px-5 py-3 rounded-xl border border-line
                     hover:border-accent
                     transition-all cursor-pointer group shrink-0"
+             [class.bg-white]="!logo.darkTile"
+             [class.bg-black]="logo.darkTile"
              style="height: 150px; min-width: 220px;">
 
-          @if (brand.logoUrl) {
-            <img [src]="brand.logoUrl | assetUrl"
+          @if (logo.url) {
+            <!-- Mismo recuadro para todos: los logos vienen normalizados en lienzos 400x200 (2:1)
+                 con peso visual parecido; object-contain cubre logos subidos sin normalizar -->
+            <img [src]="logo.url | assetUrl"
                  [alt]="brand.name"
                  loading="lazy"
-                 class="w-auto object-contain opacity-75 group-hover:opacity-100 transition-opacity"
-                 style="max-height: 200px; max-width: 250px;" />
+                 width="200" height="100"
+                 class="object-contain opacity-90 group-hover:opacity-100 transition-opacity"
+                 style="width: 200px; height: 100px;" />
             <span class="font-mono text-[9px] text-neutral-500 group-hover:text-accent
                          transition-colors whitespace-nowrap opacity-0 group-hover:opacity-100">
               {{ brand.name }}

@@ -81,6 +81,10 @@ export const routes: Routes = [
         loadComponent: () => import('./features/landing/astrodome-page.component').then(m => m.AstrodomePageComponent),
       },
       {
+        path: 'astroacademia',
+        loadComponent: () => import('./features/landing/astroacademia-page.component').then(m => m.AstroacademiaPageComponent),
+      },
+      {
         path: 'rancho',
         loadComponent: () => import('./features/landing/rancho-colaboracion.component').then(m => m.RanchoColaboracionComponent),
       },

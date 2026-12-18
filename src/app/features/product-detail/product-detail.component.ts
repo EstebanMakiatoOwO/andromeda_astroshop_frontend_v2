@@ -8,9 +8,9 @@ import { CartService } from '../../core/services/cart.service';
 import { PublicAuthService } from '../../core/services/public-auth.service';
 import { apiErrorMessage } from '../../core/utils/api-error';
 import { ProductGalleryComponent } from './components/product-gallery.component';
-import { ShippingCalculatorComponent } from './components/shipping-calculator.component';
 import { ProductTabsComponent } from './components/product-tabs.component';
 import { AssetUrlPipe } from '../../shared/pipes/asset-url.pipe';
+import { Saleable, discountPct, effectivePrice, onSale } from '../../shared/utils/sale-price';
 
 @Component({
   selector: 'app-product-detail',
@@ -19,7 +19,6 @@ import { AssetUrlPipe } from '../../shared/pipes/asset-url.pipe';
     RouterLink,
     AssetUrlPipe,
     ProductGalleryComponent,
-    ShippingCalculatorComponent,
     ProductTabsComponent,
   ],
   templateUrl: './product-detail.component.html',
@@ -97,8 +96,19 @@ export class ProductDetailComponent implements OnInit {
   /** Price × selected quantity, in the currency the visitor chose (shown when qty > 1). */
   protected readonly qtySubtotal = computed(() => {
     const p = this.product();
-    return p ? this.currency.format(p.priceMxn * this.qty(), p.priceUsd * this.qty()) : '';
+    if (!p) return '';
+    const { mxn, usd } = effectivePrice(p);
+    return this.currency.format(mxn * this.qty(), usd * this.qty());
   });
+
+  protected readonly onSale = onSale;
+  protected readonly discountPct = discountPct;
+
+  /** Precio que paga el cliente (con oferta si la hay). */
+  protected formatEffective(p: Saleable): string {
+    const { mxn, usd } = effectivePrice(p);
+    return this.currency.format(mxn, usd);
+  }
 
   protected readonly loyaltyPts = computed(() =>
     this.product() ? this.product()!.loyaltyPoints * this.qty() : 0

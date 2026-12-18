@@ -71,4 +71,7 @@ export interface RelatedProductSummary {
   priceMxn: number;
   priceUsd: number;
   image: string | null;
+  isOnSale: boolean;
+  salePriceMxn: number | null;
+  salePriceUsd: number | null;
 }

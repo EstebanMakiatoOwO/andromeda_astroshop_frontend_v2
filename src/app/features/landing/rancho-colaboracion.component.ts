@@ -16,7 +16,7 @@ export class RanchoColaboracionComponent {
   protected readonly codigo = 'ANDROMEDA20';
   protected readonly copiado = signal(false);
 
-  /** WhatsApp de César Guerrero (reservas del rancho), formato wa.me sin "+".
+  /** WhatsApp de reservas del rancho, formato wa.me sin "+".
    *  Si se pone en null se oculta el botón de reservar. */
   protected readonly ranchoReservasWhatsapp: string | null = '5216461882271';
   protected readonly ranchoTelefonoVisible = '+52 1 646 188 2271';
@@ -27,7 +27,7 @@ export class RanchoColaboracionComponent {
 
   protected get reservaUrl(): string {
     return `https://wa.me/${this.ranchoReservasWhatsapp}?text=` +
-      encodeURIComponent(`Hola César, vengo de parte de Andrómeda AstroShop. Quiero reservar en Rancho La Concepción con el código ${this.codigo} (Experiencia Andrómeda).`);
+      encodeURIComponent(`Hola, vengo de parte de Andrómeda AstroShop. Quiero reservar en Rancho La Concepción con el código ${this.codigo} (Experiencia Andrómeda).`);
   }
 
   protected readonly beneficios = [
